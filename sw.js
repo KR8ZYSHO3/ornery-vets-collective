@@ -1,4 +1,4 @@
-const CACHE = "ovc-static-v8";
+const CACHE = "ovc-static-v9";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -17,6 +17,7 @@ const PRECACHE = [
   "./icons/favicon-16.png",
   "./images/logo-lockup.png",
   "./images/logo-mark.png",
+  "./images/qr-site.png",
   "./fonts/barlow-condensed-600.woff2",
   "./fonts/barlow-condensed-700.woff2",
   "./fonts/source-sans-3-400.woff2",

@@ -377,6 +377,94 @@
   /* Install / add to home screen */
   var deferredPrompt = null;
 
+  function siteUrl() {
+    return location.href.split("#")[0];
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var input = document.createElement("textarea");
+        input.value = text;
+        input.setAttribute("readonly", "");
+        input.style.position = "fixed";
+        input.style.left = "-9999px";
+        document.body.appendChild(input);
+        input.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(input);
+        if (ok) resolve();
+        else reject(new Error("copy failed"));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function setupShare() {
+    var shareBtn = $("#share-btn");
+    var shareCopyBtn = $("#share-copy-btn");
+    var status = $("#share-status");
+    var url = siteUrl();
+    var shareText =
+      "Ornery Vets Collective — veterans supporting veterans in Athens County, Ohio.\n" + url;
+
+    function setStatus(msg) {
+      if (!status) return;
+      status.hidden = !msg;
+      status.textContent = msg || "";
+    }
+
+    if (shareBtn) {
+      shareBtn.addEventListener("click", function () {
+        if (navigator.share) {
+          navigator
+            .share({
+              title: "Ornery Vets Collective",
+              text: "Veterans supporting veterans in Athens County, Ohio.",
+              url: url,
+            })
+            .then(function () {
+              setStatus("Thanks for sharing.");
+            })
+            .catch(function () {
+              /* User canceled or share failed — fall back to copy. */
+              copyText(shareText)
+                .then(function () {
+                  setStatus("Link copied. Paste it in a text or Facebook post.");
+                })
+                .catch(function () {
+                  window.prompt("Copy this link:", url);
+                });
+            });
+          return;
+        }
+        copyText(shareText)
+          .then(function () {
+            setStatus("Link copied. Paste it in a text or Facebook post.");
+          })
+          .catch(function () {
+            window.prompt("Copy this link:", url);
+          });
+      });
+    }
+
+    if (shareCopyBtn) {
+      shareCopyBtn.addEventListener("click", function () {
+        copyText(url)
+          .then(function () {
+            setStatus("Link copied.");
+          })
+          .catch(function () {
+            window.prompt("Copy this link:", url);
+          });
+      });
+    }
+  }
+
   function setupInstall() {
     var installBtn = $("#install-btn");
     var howBtn = $("#install-how-btn");
@@ -386,91 +474,86 @@
     var safariNotice = $("#safari-notice");
     var copyBtn = $("#copy-link-btn");
     var copyStatus = $("#copy-link-status");
-    var howtoIos = $("#howto-ios");
     var howtoAndroid = $("#howto-android");
 
     if (isStandalone()) {
       document.body.classList.add("is-standalone");
-      return;
-    }
-
-    if (isInAppBrowser() && safariNotice) {
-      safariNotice.hidden = false;
-      if (installCard) installCard.hidden = true;
-    }
-
-    if (isIOS()) {
-      document.body.classList.add("is-ios");
-      if (blurb) {
-        blurb.textContent =
-          "On iPhone, add this from Safari. No App Store needed — it opens like an app from your home screen.";
+    } else {
+      if (isInAppBrowser() && safariNotice) {
+        safariNotice.hidden = false;
+        if (installCard) installCard.hidden = true;
       }
-      if (howBtn) howBtn.textContent = "Add on iPhone";
-      if (howtoAndroid) howtoAndroid.hidden = true;
-    } else if (howtoIos && howtoAndroid) {
-      /* Keep both; Android users may still want iPhone tips for family. */
-    }
 
-    window.addEventListener("beforeinstallprompt", function (e) {
-      e.preventDefault();
-      deferredPrompt = e;
-      if (installBtn) installBtn.hidden = false;
-      if (howBtn) howBtn.className = "btn btn--ghost";
-    });
-
-    if (installBtn) {
-      installBtn.addEventListener("click", function () {
-        if (!deferredPrompt) {
-          openSheet();
-          return;
+      if (isIOS()) {
+        document.body.classList.add("is-ios");
+        if (blurb) {
+          blurb.textContent =
+            "On iPhone, add this from Safari. No App Store needed — it opens like an app from your home screen.";
         }
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.finally(function () {
-          deferredPrompt = null;
-          installBtn.hidden = true;
-        });
+        if (howBtn) howBtn.textContent = "Add on iPhone";
+        if (howtoAndroid) howtoAndroid.hidden = true;
+      }
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (installBtn) installBtn.hidden = false;
+        if (howBtn) howBtn.className = "btn btn--ghost";
       });
-    }
 
-    if (howBtn) howBtn.addEventListener("click", openSheet);
-
-    if (copyBtn) {
-      copyBtn.addEventListener("click", function () {
-        var url = location.href.split("#")[0];
-        function showCopied() {
-          if (copyStatus) {
-            copyStatus.hidden = false;
-            copyStatus.textContent =
-              "Link copied. Open Safari, paste it in the address bar, then Share → Add to Home Screen.";
+      if (installBtn) {
+        installBtn.addEventListener("click", function () {
+          if (!deferredPrompt) {
+            openSheet();
+            return;
           }
-        }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(url).then(showCopied).catch(function () {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.finally(function () {
+            deferredPrompt = null;
+            installBtn.hidden = true;
+          });
+        });
+      }
+
+      if (howBtn) howBtn.addEventListener("click", openSheet);
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var url = siteUrl();
+          function showCopied() {
+            if (copyStatus) {
+              copyStatus.hidden = false;
+              copyStatus.textContent =
+                "Link copied. Open Safari, paste it in the address bar, then Share → Add to Home Screen.";
+            }
+          }
+          copyText(url).then(showCopied).catch(function () {
             window.prompt("Copy this link, then open it in Safari:", url);
           });
-        } else {
-          window.prompt("Copy this link, then open it in Safari:", url);
-        }
-      });
+        });
+      }
     }
 
     function openSheet() {
+      if (!sheet) return;
       sheet.hidden = false;
       var close = $(".sheet .sheet__close, .sheet__close");
       if (close) close.focus();
     }
 
     function closeSheet() {
+      if (!sheet) return;
       sheet.hidden = true;
     }
 
-    $all("[data-close-sheet]", sheet).forEach(function (el) {
-      el.addEventListener("click", closeSheet);
-    });
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !sheet.hidden) closeSheet();
-    });
+    if (sheet) {
+      $all("[data-close-sheet]", sheet).forEach(function (el) {
+        el.addEventListener("click", closeSheet);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !sheet.hidden) closeSheet();
+      });
+    }
   }
 
   function setupNav() {
@@ -528,6 +611,7 @@
 
   setupNav();
   setupInstall();
+  setupShare();
   loadContent();
   registerWorker();
 })();

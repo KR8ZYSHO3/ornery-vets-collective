@@ -335,6 +335,20 @@ main {
   margin: 0.35rem 0;
 }
 
+.qr {
+  width: min(14rem, 70%);
+  height: auto;
+  margin: 0.75rem auto 0.35rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.qr-caption {
+  text-align: center;
+  margin: 0 0 0.85rem;
+  word-break: break-all;
+}
+
 .card--alert {
   background: var(--red);
   color: var(--cream);
