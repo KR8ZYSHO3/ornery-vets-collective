@@ -1,9 +1,13 @@
 [build]
-  command = "python3 scripts/decode-assets.py"
-  publish = "."
+  command = "python3 scripts/decode-assets.py && python3 scripts/prepare-publish.py"
+  publish = "publish"
 
 [build.environment]
   PYTHON_VERSION = "3.12"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
 
 [[headers]]
   for = "/sw.js"
@@ -19,3 +23,13 @@
   for = "/site.json"
   [headers.values]
     Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/"
+  status = 301

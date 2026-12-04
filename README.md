@@ -3,11 +3,10 @@
 A lightweight Progressive Web App for Ornery Vets Collective, a veteran-run group in Athens County, Ohio. People can open it in a phone browser and **Add to Home Screen**. No app store listing is required.
 
 **Live site:** https://ornery-vets-collective.netlify.app/  
-**Admin (GitHub sign-in):** https://app.pagescms.org  
+**Organizer login:** https://ornery-vets-collective.netlify.app/admin/  
 **Repository:** https://github.com/KR8ZYSHO3/ornery-vets-collective  
 
-
-For day-to-day updates, see [ADMIN-GUIDE.md](ADMIN-GUIDE.md). You should not need to edit code.
+For day-to-day updates, see [ADMIN-GUIDE.md](ADMIN-GUIDE.md). Organizers only need the shared password — no GitHub.
 
 ## What visitors can do
 
@@ -17,12 +16,7 @@ For day-to-day updates, see [ADMIN-GUIDE.md](ADMIN-GUIDE.md). You should not nee
 
 ## How content is edited
 
-Admins sign in to [Pages CMS](https://app.pagescms.org) with a GitHub account that has access to this repository. Saving writes to:
-
-- `events.json` — gatherings
-- `site.json` — mission, Facebook URL, volunteer/donate copy, and contact details
-
-GitHub Pages then rebuilds the live site. The public website cannot change these files.
+Organizers open `/admin/`, sign in with the shared password, and save. Live content is stored in Netlify Blobs and served from `/api/content`. Static `events.json` and `site.json` remain as seed data and offline fallback.
 
 ## Local preview
 

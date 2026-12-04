@@ -262,28 +262,48 @@
     renderFacebook(facebookUrl || site.facebookUrl || "");
   }
 
-  function loadContent() {
+  function applyContent(eventsData, site) {
+    eventsData = eventsData || {};
+    site = site || {};
+    var eventList = Array.isArray(eventsData) ? eventsData : eventsData.events || [];
+    var facebook = site.facebookUrl || eventsData.facebookUrl || "";
+    renderEvents({ events: eventList, facebookUrl: facebook });
+    renderSite(site, facebook);
+  }
+
+  function loadStaticFallback() {
     return Promise.all([
       fetch("events.json", { cache: "no-cache" }).then(function (res) {
         if (!res.ok) throw new Error("Could not load events");
         return res.json();
       }),
-      fetch("site.json", { cache: "no-cache" }).then(function (res) {
-        if (!res.ok) return {};
+      fetch("site.json", { cache: "no-cache" })
+        .then(function (res) {
+          if (!res.ok) return {};
+          return res.json();
+        })
+        .catch(function () {
+          return {};
+        }),
+    ]).then(function (pair) {
+      applyContent(pair[0], pair[1]);
+    });
+  }
+
+  function loadContent() {
+    return fetch("/api/content", { cache: "no-cache" })
+      .then(function (res) {
+        if (!res.ok) throw new Error("API unavailable");
         return res.json();
-      }).catch(function () { return {}; })
-    ])
-      .then(function (pair) {
-        var eventsData = pair[0] || {};
-        var site = pair[1] || {};
-        var eventList = Array.isArray(eventsData) ? eventsData : eventsData.events || [];
-        var facebook = site.facebookUrl || eventsData.facebookUrl || "";
-        renderEvents({ events: eventList, facebookUrl: facebook });
-        renderSite(site, facebook);
+      })
+      .then(function (data) {
+        applyContent((data && data.events) || {}, (data && data.site) || {});
       })
       .catch(function () {
-        $("#events-list").innerHTML =
-          '<article class="card"><p>Events could not be loaded right now. If you are offline, try again when you have a connection, or check Facebook once the page link is added.</p></article>';
+        return loadStaticFallback().catch(function () {
+          $("#events-list").innerHTML =
+            '<article class="card"><p>Events could not be loaded right now. If you are offline, try again when you have a connection, or check Facebook for updates.</p></article>';
+        });
       });
   }
 

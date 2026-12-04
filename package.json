@@ -1,0 +1,25 @@
+{
+  "name": "ornery-vets-collective",
+  "version": "1.0.0",
+  "description": "A lightweight Progressive Web App for Ornery Vets Collective, a veteran-run group in Athens County, Ohio. People can open it in a phone browser and **Add to Home Screen**. No app store listing is required.",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KR8ZYSHO3/ornery-vets-collective.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/KR8ZYSHO3/ornery-vets-collective/issues"
+  },
+  "homepage": "https://github.com/KR8ZYSHO3/ornery-vets-collective#readme",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.12",
+    "@netlify/functions": "^6.1.2"
+  }
+}

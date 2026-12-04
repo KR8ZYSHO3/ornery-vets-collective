@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Organizer tools — Ornery Vets Collective</title>
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#B00018">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <header class="top">
+    <p class="eyebrow">Ornery Vets Collective</p>
+    <h1>Organizer tools</h1>
+    <p class="lede">Update gatherings and contact info. No GitHub needed.</p>
+  </header>
+
+  <main>
+    <section id="login-panel" class="card">
+      <h2>Sign in</h2>
+      <p>Enter the shared organizer password.</p>
+      <label class="field">
+        <span>Password</span>
+        <input id="password" type="password" autocomplete="current-password" enterkeyhint="go">
+      </label>
+      <p id="login-error" class="error" hidden></p>
+      <button type="button" id="login-btn" class="btn btn--primary">Sign in</button>
+      <p class="muted"><a href="/">Back to the public site</a></p>
+    </section>
+
+    <section id="editor" hidden>
+      <div class="toolbar">
+        <p id="status" class="status" aria-live="polite"></p>
+        <div class="toolbar__actions">
+          <button type="button" id="save-btn" class="btn btn--primary">Save changes</button>
+          <button type="button" id="logout-btn" class="btn btn--ghost">Sign out</button>
+        </div>
+      </div>
+
+      <section class="card">
+        <div class="card__head">
+          <h2>Gatherings</h2>
+          <button type="button" id="add-event" class="btn btn--navy">Add gathering</button>
+        </div>
+        <p class="hint">These show on the Events page. Turn on Recurring for weekly lunch so it stays listed.</p>
+        <div id="events-editor" class="stack"></div>
+      </section>
+
+      <section class="card">
+        <h2>Contact and links</h2>
+        <div class="grid">
+          <label class="field">
+            <span>Facebook page link</span>
+            <input id="facebookUrl" type="url" inputmode="url" placeholder="https://www.facebook.com/...">
+          </label>
+          <label class="field">
+            <span>Public email</span>
+            <input id="contactEmail" type="email" inputmode="email" autocomplete="email">
+          </label>
+          <label class="field">
+            <span>Public phone</span>
+            <input id="contactPhone" type="tel" inputmode="tel" autocomplete="tel">
+          </label>
+          <label class="field">
+            <span>Address line 1</span>
+            <input id="addressLine1" type="text" autocomplete="street-address">
+          </label>
+          <label class="field">
+            <span>Address line 2</span>
+            <input id="addressLine2" type="text" placeholder="Athens, OH 45701">
+          </label>
+          <label class="field">
+            <span>Maps link</span>
+            <input id="mapsUrl" type="url" inputmode="url">
+          </label>
+          <label class="field field--full">
+            <span>Address note</span>
+            <textarea id="addressNote" rows="2"></textarea>
+          </label>
+          <label class="field field--full">
+            <span>Volunteer text</span>
+            <textarea id="volunteerIntro" rows="3"></textarea>
+          </label>
+          <label class="field">
+            <span>Volunteer contact</span>
+            <input id="volunteerContact" type="text" placeholder="Email, phone, or short note">
+          </label>
+          <label class="field field--full">
+            <span>Donate text</span>
+            <textarea id="donateIntro" rows="3"></textarea>
+          </label>
+          <label class="field">
+            <span>Donate link</span>
+            <input id="donateUrl" type="url" inputmode="url" placeholder="Leave blank if none">
+          </label>
+        </div>
+      </section>
+
+      <p class="muted center"><a href="/" target="_blank" rel="noopener">Open public site</a> to check your changes after saving.</p>
+    </section>
+  </main>
+
+  <template id="event-card-template">
+    <article class="event-card card">
+      <div class="card__head">
+        <h3>Gathering</h3>
+        <button type="button" class="btn btn--danger remove-event">Remove</button>
+      </div>
+      <label class="field">
+        <span>Title</span>
+        <input class="evt-title" type="text" required>
+      </label>
+      <label class="field">
+        <span>When (shown on the card)</span>
+        <input class="evt-when" type="text" placeholder="Fridays at 12:00 PM">
+      </label>
+      <label class="field check">
+        <input class="evt-recurring" type="checkbox">
+        <span>Recurring (keep listing this gathering)</span>
+      </label>
+      <div class="grid grid--2">
+        <label class="field">
+          <span>Start date (one-time)</span>
+          <input class="evt-start" type="date">
+        </label>
+        <label class="field">
+          <span>End date (optional)</span>
+          <input class="evt-end" type="date">
+        </label>
+      </div>
+      <label class="field">
+        <span>Location</span>
+        <input class="evt-location" type="text">
+      </label>
+      <label class="field">
+        <span>Directions link</span>
+        <input class="evt-maps" type="url" inputmode="url">
+      </label>
+      <label class="field">
+        <span>Description</span>
+        <textarea class="evt-description" rows="3"></textarea>
+      </label>
+    </article>
+  </template>
+
+  <script src="admin.js" defer></script>
+</body>
+</html>

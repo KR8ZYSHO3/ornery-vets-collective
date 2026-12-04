@@ -1,2 +1,8 @@
 .netlify/
 .DS_Store
+node_modules/
+publish/
+fonts/
+icons/
+images/
+og-image.png

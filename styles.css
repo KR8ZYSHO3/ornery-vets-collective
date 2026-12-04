@@ -433,6 +433,16 @@ main {
   margin: 0.25rem 0;
 }
 
+.organizer-link {
+  text-align: center;
+  margin: 1.5rem 0 calc(var(--tabbar) + var(--safe-bottom) + 1.25rem);
+  font-size: 0.9rem;
+}
+.organizer-link a {
+  color: var(--navy, #1b2a4a);
+  text-decoration: underline;
+}
+
 .tabbar {
   position: fixed;
   left: 0;
