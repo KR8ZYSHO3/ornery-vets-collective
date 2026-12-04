@@ -2,7 +2,7 @@
 
 You do not need to write code. Admins sign in with GitHub, make changes in a form, and save. Those changes are stored in this GitHub repository and then show up on the live site after a short rebuild (usually one or two minutes).
 
-**Live site:** https://kr8zysho3.github.io/ornery-vets-collective/  
+**Live site:** https://ornery-vets-collective.netlify.app/  
 **Admin:** https://app.pagescms.org  
 **Repository:** https://github.com/KR8ZYSHO3/ornery-vets-collective
 
@@ -18,7 +18,7 @@ GitHub requires the repository owner to turn on Pages the first time. This only 
 2. Under **Build and deployment**, set **Source** to **GitHub Actions**. GitHub usually saves this as soon as you choose it.
 3. Open https://github.com/KR8ZYSHO3/ornery-vets-collective/actions/workflows/pages.yml
 4. Click **Run workflow**, leave the branch set to **main**, and click the green **Run workflow** button.
-5. Wait until that run shows a green check (usually about a minute). Then open https://kr8zysho3.github.io/ornery-vets-collective/
+5. Wait until that run shows a green check (usually about a minute). Then open https://kr8zysho3.github.io/ornery-vets-collective/ (optional mirror). The primary live site is https://ornery-vets-collective.netlify.app/
 
 ### Connect the admin login
 
@@ -52,7 +52,7 @@ This works on a phone. If a menu is tight, turn the phone sideways, or use “Re
    - For a one-time event, add a **Start date** (and an **End date** if it lasts more than one day). Past one-time events are hidden on the site
 4. To change an event, open it, edit the fields, and save.
 5. To remove an event, delete that item from the list and save.
-6. Wait for the live site to rebuild, then refresh https://kr8zysho3.github.io/ornery-vets-collective/#events
+6. Wait for the live site to rebuild, then refresh https://ornery-vets-collective.netlify.app/#events
 
 ## Edit contact info, mission, volunteer, or donate details
 

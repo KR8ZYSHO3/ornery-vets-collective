@@ -2,8 +2,10 @@
 
 A lightweight Progressive Web App for Ornery Vets Collective, a veteran-run group in Athens County, Ohio. People can open it in a phone browser and **Add to Home Screen**. No app store listing is required.
 
-**Live site:** https://kr8zysho3.github.io/ornery-vets-collective/  
+**Live site:** https://ornery-vets-collective.netlify.app/  
 **Admin (GitHub sign-in):** https://app.pagescms.org  
+**Repository:** https://github.com/KR8ZYSHO3/ornery-vets-collective  
+
 
 For day-to-day updates, see [ADMIN-GUIDE.md](ADMIN-GUIDE.md). You should not need to edit code.
 
