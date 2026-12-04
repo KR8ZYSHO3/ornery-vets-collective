@@ -29,7 +29,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -83,12 +83,26 @@
         </div>
       </article>
 
+      <article class="card card--notice" id="safari-notice" hidden>
+        <h2>Open in Safari to install</h2>
+        <p>You’re viewing this inside another app’s browser. On iPhone, Add to Home Screen only works in <strong>Safari</strong>.</p>
+        <ol class="install-steps">
+          <li>Tap the <strong>⋯</strong> or Share menu in this browser.</li>
+          <li>Choose <strong>Open in Safari</strong> (or copy the link and paste it into Safari).</li>
+          <li>In Safari, tap Share → <strong>Add to Home Screen</strong>.</li>
+        </ol>
+        <div class="action-row action-row--stack">
+          <button type="button" class="btn btn--navy" id="copy-link-btn">Copy link</button>
+        </div>
+        <p class="muted" id="copy-link-status" hidden>Link copied. Open Safari and paste it in the address bar.</p>
+      </article>
+
       <article class="card card--install" id="install-card">
         <h2>Add this to your home screen</h2>
-        <p>Use it like an app — no app store needed. It works on iPhone and Android, and many pages still open when you’re offline.</p>
+        <p id="install-blurb">Use it like an app — no app store needed. It works on iPhone and Android, and many pages still open when you’re offline.</p>
         <div class="action-row action-row--stack">
           <button type="button" class="btn btn--navy" id="install-btn" hidden>Install app</button>
-          <button type="button" class="btn btn--ghost" id="install-how-btn">How to add it</button>
+          <button type="button" class="btn btn--navy" id="install-how-btn">How to add it</button>
         </div>
       </article>
     </section>
@@ -227,17 +241,18 @@
       <button type="button" class="sheet__close" data-close-sheet aria-label="Close">Close</button>
       <h2 id="install-sheet-title">Add to your home screen</h2>
 
-      <div class="howto howto--ios">
+      <div class="howto howto--ios" id="howto-ios">
         <h3>iPhone and iPad</h3>
         <ol>
           <li>Open this site in <strong>Safari</strong> (not Chrome or a Facebook in-app browser).</li>
-          <li>Tap the <strong>Share</strong> button (the square with an arrow pointing up).</li>
+          <li>Tap the <strong>Share</strong> button at the bottom (square with an arrow pointing up).</li>
           <li>Scroll and tap <strong>Add to Home Screen</strong>.</li>
           <li>Tap <strong>Add</strong>.</li>
         </ol>
+        <p class="muted">After that, the Ornery Vets icon sits on your home screen like any other app.</p>
       </div>
 
-      <div class="howto howto--android">
+      <div class="howto howto--android" id="howto-android">
         <h3>Android</h3>
         <ol>
           <li>Open this site in <strong>Chrome</strong>.</li>

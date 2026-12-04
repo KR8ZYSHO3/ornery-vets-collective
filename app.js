@@ -18,6 +18,18 @@
     );
   }
 
+  function isIOS() {
+    var ua = navigator.userAgent || "";
+    var iOSDevice = /iPad|iPhone|iPod/.test(ua);
+    var iPadOS = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    return iOSDevice || iPadOS;
+  }
+
+  function isInAppBrowser() {
+    var ua = navigator.userAgent || "";
+    return /FBAN|FBAV|Instagram|Line\/|Twitter|LinkedInApp|Snapchat|MicroMessenger|GSA\//i.test(ua);
+  }
+
   function currentPanel() {
     var hash = (location.hash || "#home").replace(/^#/, "").toLowerCase();
     return PANELS.indexOf(hash) === -1 ? "home" : hash;
@@ -369,15 +381,41 @@
     var installBtn = $("#install-btn");
     var howBtn = $("#install-how-btn");
     var sheet = $("#install-sheet");
+    var installCard = $("#install-card");
+    var blurb = $("#install-blurb");
+    var safariNotice = $("#safari-notice");
+    var copyBtn = $("#copy-link-btn");
+    var copyStatus = $("#copy-link-status");
+    var howtoIos = $("#howto-ios");
+    var howtoAndroid = $("#howto-android");
 
     if (isStandalone()) {
       document.body.classList.add("is-standalone");
+      return;
+    }
+
+    if (isInAppBrowser() && safariNotice) {
+      safariNotice.hidden = false;
+      if (installCard) installCard.hidden = true;
+    }
+
+    if (isIOS()) {
+      document.body.classList.add("is-ios");
+      if (blurb) {
+        blurb.textContent =
+          "On iPhone, add this from Safari. No App Store needed — it opens like an app from your home screen.";
+      }
+      if (howBtn) howBtn.textContent = "Add on iPhone";
+      if (howtoAndroid) howtoAndroid.hidden = true;
+    } else if (howtoIos && howtoAndroid) {
+      /* Keep both; Android users may still want iPhone tips for family. */
     }
 
     window.addEventListener("beforeinstallprompt", function (e) {
       e.preventDefault();
       deferredPrompt = e;
-      if (installBtn && !isStandalone()) installBtn.hidden = false;
+      if (installBtn) installBtn.hidden = false;
+      if (howBtn) howBtn.className = "btn btn--ghost";
     });
 
     if (installBtn) {
@@ -395,6 +433,26 @@
     }
 
     if (howBtn) howBtn.addEventListener("click", openSheet);
+
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var url = location.href.split("#")[0];
+        function showCopied() {
+          if (copyStatus) {
+            copyStatus.hidden = false;
+            copyStatus.textContent =
+              "Link copied. Open Safari, paste it in the address bar, then Share → Add to Home Screen.";
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(showCopied).catch(function () {
+            window.prompt("Copy this link, then open it in Safari:", url);
+          });
+        } else {
+          window.prompt("Copy this link, then open it in Safari:", url);
+        }
+      });
+    }
 
     function openSheet() {
       sheet.hidden = false;

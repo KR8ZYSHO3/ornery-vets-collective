@@ -321,6 +321,20 @@ main {
   background: linear-gradient(180deg, #fffdf8 0%, #fff8ef 100%);
 }
 
+.card--notice {
+  border-color: rgba(0, 32, 80, 0.28);
+  background: #eef3fb;
+}
+
+.install-steps {
+  margin: 0.4rem 0 0.85rem;
+  padding-left: 1.2rem;
+}
+
+.install-steps li {
+  margin: 0.35rem 0;
+}
+
 .card--alert {
   background: var(--red);
   color: var(--cream);
@@ -640,7 +654,8 @@ main {
   margin: 0.35rem 0;
 }
 
-body.is-standalone .card--install {
+body.is-standalone .card--install,
+body.is-standalone .card--notice {
   display: none;
 }
 
