@@ -101,46 +101,91 @@
     return d.getFullYear() + "-" + m + "-" + day;
   }
 
+  function visibleEvents(events) {
+    var today = todayISO();
+    return (events || []).filter(function (evt) {
+      return !eventIsPast(evt, today);
+    });
+  }
+
+  function eventCardHtml(evt, opts) {
+    opts = opts || {};
+    var title = escapeHtml(evt.title || "Event");
+    var when = evt.when ? escapeHtml(evt.when) : "";
+    var loc = evt.location ? escapeHtml(evt.location) : "";
+    var desc = evt.description ? "<p>" + escapeHtml(evt.description) + "</p>" : "";
+    var badge = evt.recurring
+      ? '<span class="badge">Weekly</span>'
+      : '<span class="badge badge--once">One-time</span>';
+    var actions = [];
+    if (evt.mapsUrl && isSafeHttpUrl(evt.mapsUrl)) {
+      actions.push(
+        '<a class="btn btn--navy" href="' +
+          escapeHtml(evt.mapsUrl) +
+          '" rel="noopener noreferrer" target="_blank">Directions</a>'
+      );
+    }
+    if (opts.showAllLink) {
+      actions.push('<a class="btn btn--ghost" href="#events" data-nav="events">All gatherings</a>');
+    }
+    var actionsHtml = actions.length
+      ? '<div class="action-row' + (actions.length === 1 ? " action-row--single" : "") + '">' + actions.join("") + "</div>"
+      : "";
+    return (
+      '<article class="card' +
+      (opts.next ? " card--next" : "") +
+      '">' +
+      (opts.eyebrow ? '<p class="eyebrow">' + escapeHtml(opts.eyebrow) + "</p>" : "") +
+      '<div class="card__title-row"><h2>' +
+      title +
+      "</h2>" +
+      badge +
+      "</div>" +
+      (when ? '<p class="event-when">' + when + "</p>" : "") +
+      (loc ? '<p class="event-loc">' + loc + "</p>" : "") +
+      desc +
+      actionsHtml +
+      "</article>"
+    );
+  }
+
+  function renderNextGathering(events) {
+    var slot = $("#next-gathering");
+    if (!slot) return;
+    var visible = visibleEvents(events);
+    if (!visible.length) {
+      slot.className = "card card--next";
+      slot.innerHTML =
+        '<p class="eyebrow">Next gathering</p><p>No upcoming gatherings are listed right now. Check Events or Facebook for updates.</p>' +
+        '<div class="action-row action-row--single"><a class="btn btn--ghost" href="#events" data-nav="events">See Events</a></div>';
+      return;
+    }
+    var html = eventCardHtml(visible[0], {
+      next: true,
+      eyebrow: "Next gathering",
+      showAllLink: true,
+    });
+    slot.outerHTML = html.replace(
+      '<article class="',
+      '<article id="next-gathering" aria-live="polite" class="'
+    );
+  }
+
   function renderEvents(data) {
     var list = $("#events-list");
     var events = (data && data.events) || [];
-    var today = todayISO();
-    var visible = events.filter(function (evt) {
-      return !eventIsPast(evt, today);
-    });
+    var visible = visibleEvents(events);
 
     if (!visible.length) {
       list.innerHTML =
         '<article class="card"><p>No upcoming events are listed right now. Check back soon, or ask the organization for the latest gathering times.</p></article>';
     } else {
-      list.innerHTML = visible
-        .map(function (evt) {
-          var title = escapeHtml(evt.title || "Event");
-          var when = evt.when ? escapeHtml(evt.when) : "";
-          var loc = evt.location ? escapeHtml(evt.location) : "";
-          var desc = evt.description ? "<p>" + escapeHtml(evt.description) + "</p>" : "";
-          var maps = "";
-          if (evt.mapsUrl && isSafeHttpUrl(evt.mapsUrl)) {
-            maps =
-              '<p><a class="btn btn--ghost" href="' +
-              escapeHtml(evt.mapsUrl) +
-              '" rel="noopener noreferrer" target="_blank">Directions</a></p>';
-          }
-          return (
-            '<article class="card">' +
-            "<h2>" +
-            title +
-            "</h2>" +
-            (when ? '<p class="event-when"><strong>' + when + "</strong></p>" : "") +
-            (loc ? '<p class="event-loc">' + loc + "</p>" : "") +
-            desc +
-            maps +
-            "</article>"
-          );
-        })
-        .join("");
+      list.innerHTML = visible.map(function (evt) {
+        return eventCardHtml(evt);
+      }).join("");
     }
 
+    renderNextGathering(events);
     renderFacebook((data && data.facebookUrl) || "");
   }
 
@@ -207,7 +252,7 @@
           contactHtml = "<p>" + escapeHtml(contact) + "</p>";
         }
       } else {
-        contactHtml = '<p class="placeholder-note">Volunteer contact is not set yet.</p>';
+        contactHtml = "";
       }
       vol.innerHTML = intro + contactHtml;
     }
@@ -221,8 +266,6 @@
       var dExtra = "";
       if (url && isSafeHttpUrl(url)) {
         dExtra = '<p><a class="btn btn--navy" href="' + escapeHtml(url) + '" rel="noopener noreferrer" target="_blank">Donate</a></p>';
-      } else {
-        dExtra = '<p class="placeholder-note">Donation details are not set yet.</p>';
       }
       don.innerHTML = dIntro + dExtra;
     }
@@ -247,14 +290,26 @@
       var phone = (site.contactPhone || "").trim();
       var parts = [];
       if (email) {
-        parts.push('<p>Email: <a href="mailto:' + escapeHtml(email) + '">' + escapeHtml(email) + "</a></p>");
+        parts.push(
+          '<p><a class="btn btn--ghost" href="mailto:' +
+            escapeHtml(email) +
+            '">' +
+            escapeHtml(email) +
+            "</a></p>"
+        );
       }
       if (phone) {
         var tel2 = phone.replace(/[^\d+]/g, "");
-        parts.push('<p>Phone: <a href="tel:' + escapeHtml(tel2) + '">' + escapeHtml(phone) + "</a></p>");
+        parts.push(
+          '<p><a class="btn btn--navy" href="tel:' +
+            escapeHtml(tel2) +
+            '">Call ' +
+            escapeHtml(phone) +
+            "</a></p>"
+        );
       }
       if (!parts.length) {
-        parts.push('<p class="placeholder-note">A public email and phone number for the Collective have not been added yet.</p>');
+        parts.push('<p class="muted">No public email or phone is listed yet. Use Facebook or come to a gathering.</p>');
       }
       direct.innerHTML = parts.join("");
     }

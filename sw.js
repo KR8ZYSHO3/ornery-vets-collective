@@ -1,4 +1,4 @@
-const CACHE = "ovc-static-v6";
+const CACHE = "ovc-static-v7";
 const PRECACHE = [
   "./",
   "./index.html",

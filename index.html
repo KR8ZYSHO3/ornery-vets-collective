@@ -65,8 +65,17 @@
         <p class="hero__line">Veterans supporting veterans.</p>
       </div>
 
+      <article class="card card--next" id="next-gathering" aria-live="polite">
+        <p class="eyebrow">Next gathering</p>
+        <p class="muted">Loading…</p>
+      </article>
+
+      <div class="action-row">
+        <a class="btn btn--red" href="#help" data-nav="help">Get help</a>
+        <a class="btn btn--navy" href="#events" data-nav="events">All gatherings</a>
+      </div>
+
       <article class="card">
-        <!-- EDITOR: Update this mission copy. Keep it accurate. Do not invent founding dates, people, or programs. -->
         <h2>Our mission</h2>
         <div id="mission-copy">
           <p>We are veterans of the United States Armed Forces, here in Athens County, Ohio.</p>
@@ -74,16 +83,13 @@
         </div>
       </article>
 
-      <div class="action-row">
-        <a class="btn btn--red" href="#help" data-nav="help">Get help</a>
-        <a class="btn btn--ghost" href="#events" data-nav="events">See gatherings</a>
-      </div>
-
       <article class="card card--install" id="install-card">
         <h2>Add this to your home screen</h2>
         <p>Use it like an app — no app store needed. It works on iPhone and Android, and many pages still open when you’re offline.</p>
-        <button type="button" class="btn btn--navy" id="install-btn" hidden>Install app</button>
-        <button type="button" class="btn btn--ghost" id="install-how-btn">How to add it</button>
+        <div class="action-row action-row--stack">
+          <button type="button" class="btn btn--navy" id="install-btn" hidden>Install app</button>
+          <button type="button" class="btn btn--ghost" id="install-how-btn">How to add it</button>
+        </div>
       </article>
     </section>
 
@@ -109,64 +115,63 @@
       <article class="card card--alert">
         <h2>Veterans Crisis Line</h2>
         <p>Free, confidential support, 24/7. You do not need to be enrolled in VA care.</p>
-        <ul class="resource-list">
-          <li>Dial <a href="tel:988">988</a>, then press 1</li>
-          <li>Text <a href="sms:838255">838255</a></li>
-          <li><a href="https://www.veteranscrisisline.net/get-help-now/chat/" rel="noopener noreferrer" target="_blank">Confidential chat</a></li>
-        </ul>
+        <p class="crisis-note">Dial 988, then press <strong>1</strong> for veterans.</p>
+        <div class="action-row action-row--3">
+          <a class="btn btn--cream" href="tel:988">Call 988</a>
+          <a class="btn btn--cream" href="sms:838255">Text 838255</a>
+          <a class="btn btn--ghost-light" href="https://www.veteranscrisisline.net/get-help-now/chat/" rel="noopener noreferrer" target="_blank">Chat</a>
+        </div>
         <p class="source"><a href="https://www.veteranscrisisline.net/" rel="noopener noreferrer" target="_blank">VeteransCrisisLine.net</a></p>
       </article>
 
       <article class="card">
         <h2>VA.gov</h2>
         <p>Health care, benefits, and VA services.</p>
-        <p><a class="btn btn--ghost" href="https://www.va.gov/" rel="noopener noreferrer" target="_blank">Visit VA.gov</a></p>
+        <p><a class="btn btn--navy" href="https://www.va.gov/" rel="noopener noreferrer" target="_blank">Visit VA.gov</a></p>
       </article>
 
       <article class="card">
         <h2>Chillicothe VA Medical Center</h2>
         <p>17273 State Route 104<br>Chillicothe, OH 45601</p>
-        <ul class="resource-list">
-          <li>Main phone: <a href="tel:7407731141">740-773-1141</a></li>
-          <li><a href="https://www.va.gov/chillicothe-health-care/locations/chillicothe-va-medical-center/" rel="noopener noreferrer" target="_blank">Facility page</a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=17273+State+Route+104,+Chillicothe,+OH+45601" rel="noopener noreferrer" target="_blank">Directions</a></li>
-        </ul>
+        <div class="action-row">
+          <a class="btn btn--navy" href="tel:7407731141">Call</a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=17273+State+Route+104,+Chillicothe,+OH+45601" rel="noopener noreferrer" target="_blank">Directions</a>
+        </div>
+        <p class="source"><a href="https://www.va.gov/chillicothe-health-care/locations/chillicothe-va-medical-center/" rel="noopener noreferrer" target="_blank">Facility page</a></p>
       </article>
 
       <article class="card">
         <h2>Athens VA Clinic</h2>
         <p>Local outpatient clinic in The Plains, part of VA Chillicothe health care.</p>
         <p>88 North Plains Road<br>The Plains, OH 45780</p>
-        <ul class="resource-list">
-          <li>Main phone: <a href="tel:7405927220">740-592-7220</a></li>
-          <li><a href="https://www.va.gov/chillicothe-health-care/locations/athens-va-clinic/" rel="noopener noreferrer" target="_blank">Clinic page</a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=88+North+Plains+Road,+The+Plains,+OH+45780" rel="noopener noreferrer" target="_blank">Directions</a></li>
-        </ul>
+        <div class="action-row">
+          <a class="btn btn--navy" href="tel:7405927220">Call</a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=88+North+Plains+Road,+The+Plains,+OH+45780" rel="noopener noreferrer" target="_blank">Directions</a>
+        </div>
+        <p class="source"><a href="https://www.va.gov/chillicothe-health-care/locations/athens-va-clinic/" rel="noopener noreferrer" target="_blank">Clinic page</a></p>
       </article>
 
       <article class="card">
         <h2>Athens County Veterans Service Office</h2>
         <p>County office for claims help and local veteran services. This is not a VA medical facility.</p>
         <p>88 North Plains Rd, Suite 102<br>The Plains, OH 45780</p>
-        <ul class="resource-list">
-          <li>Phone: <a href="tel:7405923216">740-592-3216</a></li>
-          <li>Hours listed on their site: Monday–Friday, 8:00 a.m. – 4:30 p.m., closed weekends and federal holidays</li>
-          <li><a href="https://www.athensveteransservicesoh.org/" rel="noopener noreferrer" target="_blank">athensveteransservicesoh.org</a></li>
-          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=88+North+Plains+Rd+Suite+102,+The+Plains,+OH+45780" rel="noopener noreferrer" target="_blank">Directions</a></li>
-        </ul>
+        <p class="muted">Hours listed on their site: Monday–Friday, 8:00 a.m. – 4:30 p.m., closed weekends and federal holidays</p>
+        <div class="action-row">
+          <a class="btn btn--navy" href="tel:7405923216">Call</a>
+          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=88+North+Plains+Rd+Suite+102,+The+Plains,+OH+45780" rel="noopener noreferrer" target="_blank">Directions</a>
+        </div>
+        <p class="source"><a href="https://www.athensveteransservicesoh.org/" rel="noopener noreferrer" target="_blank">athensveteransservicesoh.org</a></p>
       </article>
     </section>
 
     <section id="involved" class="panel" data-panel="involved" hidden aria-labelledby="involved-title">
       <h1 id="involved-title">Get involved</h1>
-      <p class="lede">This group is veteran-run. If you want to help, start with a gathering or send a note once a contact method is posted.</p>
+      <p class="lede">This group is veteran-run. Come to a gathering, or reach out if you want to help.</p>
 
-      <!-- EDITOR: Replace these placeholders with a real volunteer contact and donate link when the organization has them. -->
       <article class="card">
         <h2>Volunteer</h2>
         <div id="volunteer-copy">
           <p>Want to lend a hand? Come to a listed gathering, or reach out on Facebook.</p>
-          <p class="placeholder-note">Volunteer contact is not set yet.</p>
         </div>
       </article>
 
@@ -174,7 +179,6 @@
         <h2>Donate</h2>
         <div id="donate-copy">
           <p>A public donation option is not listed here yet. If you’d like to give, please check with the organization directly so funds go to the right place.</p>
-          <p class="placeholder-note">Donation details are not set yet.</p>
         </div>
       </article>
 
@@ -211,7 +215,7 @@
       <article class="card">
         <h2>Email and phone</h2>
         <div id="contact-direct">
-          <p class="placeholder-note">A public email and phone number for the Collective have not been added yet.</p>
+          <p class="muted">No public email or phone is listed yet. Use Facebook or come to a gathering.</p>
         </div>
       </article>
     </section>
